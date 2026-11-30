@@ -4,7 +4,9 @@
   position: relative;
   width: 100%;
   min-height: 100dvh;
-  background: var(--bg);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.015), transparent 28rem),
+    var(--bg);
   overflow-x: hidden;
 }
 

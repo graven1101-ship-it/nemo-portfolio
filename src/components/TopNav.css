@@ -325,7 +325,7 @@
   .topnav__logo-l, .topnav__logo-n, .topnav__logo-amine, .topnav__logo-eggazi { font-size: 36px; }
   .topnav__link { font-size: 11px; padding: 8px 11px; letter-spacing: 2px; }
 }
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .topnav { grid-template-columns: 56px 1fr 48px; padding: 0 14px; height: 58px; }
   .topnav--scrolled { padding: 0 14px; }
   .topnav__slot-left, .topnav__slot-center, .topnav__slot-right { height: 100%; display: flex; align-items: center; }

@@ -10,8 +10,8 @@ import './HeroSection.css';
 
 const WHATSAPP_URL = `https://wa.me/213794696605`;
 
-const PREFIX  = 'I MAKE ';
-const WORDS   = ['WEBSITES', 'APPS'];
+const PREFIX  = 'I BUILD ';
+const WORDS   = ['WEB EXPERIENCES', 'USEFUL APPS'];
 const TYPE_SPEED   = 60;
 const DELETE_SPEED = 35;
 const PAUSE_FULL   = 1800;
@@ -165,6 +165,11 @@ export default function HeroSection() {
         initial="hidden"
         animate={inView ? 'show' : 'hidden'}
       >
+        <motion.p className="hero__eyebrow" variants={item}>
+          <span className="hero__eyebrow-dot" aria-hidden="true" />
+          FULL-STACK DEVELOPER · PHILIPPINES
+        </motion.p>
+
         {/* Memoji */}
         <motion.div
           className="hero__avatar"
@@ -221,9 +226,16 @@ export default function HeroSection() {
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
           >
-            CONTACT ME
+            LET'S TALK
+          </motion.a>
+          <motion.a href="#projects" className="hero__secondary-cta" whileHover={{ x: 4 }} whileTap={{ scale: 0.98 }}>
+            EXPLORE WORK <span aria-hidden="true">↘</span>
           </motion.a>
         </motion.div>
+
+        <motion.p className="hero__availability" variants={item}>
+          Available for selected freelance and collaborative work.
+        </motion.p>
       </motion.div>
     </div>
   );

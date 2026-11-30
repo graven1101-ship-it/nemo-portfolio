@@ -10,6 +10,7 @@ import TopNav from './components/TopNav.jsx';
 import ScrollBar from './components/ScrollBar.jsx';
 import HeroSection from './components/HeroSection.jsx';
 import AboutSection from './components/AboutSection.jsx';
+import CertificateSection from './components/certificate.jsx';
 import ProjectsSection from './components/ProjectsSection.jsx';
 import ExperienceSection from './components/ExperienceSection.jsx';
 import SkillsSection from './components/SkillsSection.jsx';
@@ -38,6 +39,7 @@ export default function App() {
             <main className="main-scroll">
               <section id="home"><HeroSection /></section>
               <section id="about"><AboutSection /></section>
+              <section id="certificate"><CertificateSection /></section>
               <section id="projects"><ProjectsSection /></section>
               <section id="experience"><ExperienceSection /></section>
               <section id="skills"><SkillsSection /></section>

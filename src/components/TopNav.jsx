@@ -8,6 +8,7 @@ import './TopNav.css';
 const NAV_LINKS = [
   { label: 'HOME',       href: '#home' },
   { label: 'ABOUT',      href: '#about' },
+  { label: 'CERTIFICATE', href: '#certificate' },
   { label: 'PROJECTS',   href: '#projects' },
   { label: 'EXPERIENCE', href: '#experience' },
   { label: 'SKILLS',     href: '#skills' },
@@ -70,10 +71,10 @@ function TubelightLinks({ activeTab, setActiveTab, onNav }) {
 function LogoExpand({ onClick }) {
   const [hovered, setHovered] = useState(false);
   const [scrambleTrigger, setScrambleTrigger] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 640);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 720);
 
   useEffect(() => {
-    const c = () => setIsMobile(window.innerWidth <= 640);
+    const c = () => setIsMobile(window.innerWidth <= 720);
     window.addEventListener('resize', c);
     return () => window.removeEventListener('resize', c);
   }, []);
@@ -290,7 +291,7 @@ function ResumeButton({ isMobile }) {
 export default function TopNav() {
   const [scrolled,  setScrolled]  = useState(false);
   const [menuOpen,  setMenuOpen]  = useState(false);
-  const [isMobile,  setIsMobile]  = useState(window.innerWidth <= 640);
+  const [isMobile,  setIsMobile]  = useState(window.innerWidth <= 720);
   const [activeTab, setActiveTab] = useState('HOME');
   const [navHeight, setNavHeight] = useState(58);
   const navRef = useRef(null);
@@ -318,6 +319,7 @@ export default function TopNav() {
     const sectionMap = {
       home:       'HOME',
       about:      'ABOUT',
+      certificate: 'CERTIFICATE',
       projects:   'PROJECTS',
       experience: 'EXPERIENCE',
       skills:     'SKILLS',
@@ -343,7 +345,7 @@ export default function TopNav() {
     return () => observers.forEach(o => o.disconnect());
   }, []);
   useEffect(() => {
-    const c = () => setIsMobile(window.innerWidth <= 640);
+    const c = () => setIsMobile(window.innerWidth <= 720);
     window.addEventListener('resize', c);
     return () => window.removeEventListener('resize', c);
   }, []);

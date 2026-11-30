@@ -16,12 +16,12 @@ const ITEMS = [
 
 const BADGE_LABEL = { work: 'WORK', cert: 'CERTIFICATION', edu: 'EDUCATION' };
 
-function TimelineItem({ entry }) {
+function TimelineItem({ entry, isFirstCertificate }) {
   const ref    = useRef(null);
   const inView = useInView(ref, { once: false, margin: '-5% 0px -5% 0px' });
 
   return (
-    <motion.div ref={ref} className={`tl__item tl__item--${entry.type}`}
+    <motion.div ref={ref} id={isFirstCertificate ? 'certificates' : undefined} className={`tl__item tl__item--${entry.type}`}
       initial={{ opacity: 0, x: -52 }}
       animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -52 }}
       transition={{ duration: 0.58, ease: [0.16, 1, 0.3, 1] }}>
@@ -96,7 +96,13 @@ export default function ExperienceSection() {
 
       <div className="tl__body" ref={bodyRef}>
         <LiveLine bodyRef={bodyRef} />
-        {ITEMS.map((entry, i) => <TimelineItem key={i} entry={entry} />)}
+        {ITEMS.map((entry, i) => (
+          <TimelineItem
+            key={i}
+            entry={entry}
+            isFirstCertificate={entry.type === 'cert' && !ITEMS.slice(0, i).some(item => item.type === 'cert')}
+          />
+        ))}
       </div>
     </div>
   );

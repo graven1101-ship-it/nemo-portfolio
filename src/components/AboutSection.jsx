@@ -127,7 +127,7 @@ export default function AboutSection() {
               <span className="about__heading-accent">DEVELOPER.</span>
             </motion.h2>
             <motion.p className="about__body" variants={fadeUp}>
-              Based in Algiers. I build fast, modern web products — clean UIs, solid back-ends, real results.
+              Based in ph. I build fast, modern web products — clean UIs, solid back-ends, real results.
             </motion.p>
           </div>
           <TiltPhoto />
